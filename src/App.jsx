@@ -1,5 +1,7 @@
 
 import Ticket from "./Ticket";
+import { useState } from "react";
+
 
 function App() {
 
@@ -11,6 +13,8 @@ function App() {
     { title: "Network Issue" , status: "Open"}
   ];
 
+  const [search, setSearch] = useState("");
+
   return (
     <div>
       <h1>OpsDesk</h1>
@@ -20,13 +24,20 @@ function App() {
 
       <h2>My Tickets</h2>
 
-      {tickets.map((ticket, index) => (
-        <Ticket
-          key={index}
-          title={ticket.title}
-          status={ticket.status}
-        />
-      ))}
+      <input type="text" placeholder="Search tickets..." value={search} onChange={(e) => setSearch(e.target.value)}
+      />
+
+      {tickets
+  .filter((ticket) =>
+    ticket.title.toLowerCase().includes(search.toLowerCase())
+  )
+  .map((ticket, index) => (
+    <Ticket
+      key={index}
+      title={ticket.title}
+      status={ticket.status}
+    />
+  ))}
 
       <h2>Total Tickets: {tickets.length}</h2>
     </div>
