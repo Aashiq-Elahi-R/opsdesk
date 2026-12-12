@@ -8,12 +8,7 @@ function Ticket(props) {
   return (
     <div>
       <h3>{props.title}</h3>
-
-      <p>Status: {status}</p>
-
-      <button onClick={() => setStatus("Resolved")}>
-        Resolve Ticket
-      </button>
+      <p>Status: {props.status}</p>
     </div>
   );
 }
